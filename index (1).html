@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARA | Naruto RP Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Roboto+Serif:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --blue-light: #00AEEF;
+    --blue-dark: #0B3D91;
+    --blue-medium: #3A8FE2;
+    --white: #FFFFFF;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto Serif', serif;
+    background-color: var(--white);
+    color: var(--blue-dark);
+    overflow-x: hidden;
+}
+
+/* ---------------- PAGE D'ACCUEIL ---------------- */
+#welcome-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--blue-light), var(--blue-dark));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--white);
+    text-align: center;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    z-index: 1000;
+    animation: fadeIn 1.5s;
+}
+#welcome-page.hidden {
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+#welcome-page img {
+    max-width: 250px;
+    margin-bottom: 30px;
+    border-radius: 50%;
+    box-shadow: var(--shadow);
+    animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+#welcome-page h1 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 64px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    letter-spacing: 2px;
+}
+#welcome-page p {
+    font-size: 18px;
+    margin-bottom: 40px;
+    max-width: 600px;
+}
+#enter-btn {
+    background: var(--white);
+    color: var(--blue-dark);
+    border: none;
+    padding: 15px 40px;
+    font-size: 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    font-family: 'Comfortaa', cursive;
+}
+#enter-btn:hover {
+    background: var(--blue-medium);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+/* ---------------- NAVIGATION ---------------- */
+nav {
+    display: flex;
+    justify-content: center;
+    background: var(--blue-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+}
+nav button {
+    background: none;
+    border: none;
+    color: var(--white);
+    padding: 15px 25px;
+    cursor: pointer;
+    font-family: 'Comfortaa', cursive;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+nav button::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--blue-light);
+    transition: width 0.3s ease;
+}
+nav button:hover::after {
+    width: 100%;
+}
+nav button.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--blue-light);
+    font-weight: bold;
+}
+
+/* ---------------- TABS / CATEGORIES ---------------- */
+.tab-content {
+    display: none;
+    padding: 30px 20px;
+    animation: fadeInTab 0.6s ease;
+}
+.tab-content.active {
+    display: block;
+}
+@keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.tab-content h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: 'Bebas Neue', cursive;
+    font-size: 42px;
+    color: var(--blue-dark);
+}
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+.card {
+    background: var(--white);
+    border: 2px solid var(--blue-light);
+    border-radius: 12px;
+    width: 320px;
+    text-align: center;
+    padding: 25px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-color: var(--blue-medium);
+}
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid var(--blue-light);
+    background: #f8f9fa;
+}
+.card h3 {
+    font-family: 'Comfortaa', cursive;
+    font-size: 18px;
+    margin: 10px 0;
+    color: var(--blue-dark);
+}
+.card p {
+    font-weight: bold;
+    color: var(--blue-medium);
+    font-size: 18px;
+}
+.add-to-cart {
+    background: var(--blue-light);
+    color: var(--white);
+    border: none;
+    padding: 10px 15px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    font-family: 'Comfortaa', cursive;
+    width: 80%;
+}
+.add-to-cart:hover {
+    background: var(--blue-medium);
+    transform: scale(1.03);
+}
+
+/* ---------------- PANIER ---------------- */
+#cart {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--blue-dark);
+    color: var(--white);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 26px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+#cart:hover {
+    transform: scale(1.1);
+    background: var(--blue-medium);
+}
+.cart-notification {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--blue-light);
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+#cart-content {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    background: var(--white);
+    border: 2px solid var(--blue-light);
+    border-radius: 12px;
+    width: 320px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 20px;
+    display: none;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+#cart-content h2 {
+    text-align: center;
+    color: var(--blue-dark);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+#cart-items {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px 0;
+}
+#cart-items li {
+    padding: 10px;
+    border-bottom: 1px solid var(--blue-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.cart-total {
+    font-weight: bold;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 18px;
+    color: var(--blue-medium);
+}
+.pay-button {
+    background: var(--blue-light);
+    color: var(--white);
+    border: none;
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Comfortaa', cursive;
+    transition: all 0.3s ease;
+}
+.pay-button:hover {
+    background: var(--blue-medium);
+    transform: translateY(-2px);
+}
+
+/* ---------------- MODAL ---------------- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    animation: fadeInModal 0.4s;
+}
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.modal-content {
+    background: var(--white);
+    margin: 15% auto;
+    padding: 25px;
+    border: 2px solid var(--blue-light);
+    width: 80%;
+    max-width: 450px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+.modal-content h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 36px;
+    color: var(--blue-dark);
+    margin-bottom: 15px;
+}
+.modal-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--blue-dark);
+    margin-bottom: 20px;
+}
+.modal-content a {
+    color: var(--blue-medium);
+    text-decoration: none;
+    font-weight: bold;
+}
+.modal-content a:hover {
+    text-decoration: underline;
+}
+.modal-button {
+    background: var(--blue-light);
+    color: var(--white);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Comfortaa', cursive;
+    transition: all 0.3s ease;
+}
+.modal-button:hover {
+    background: var(--blue-medium);
+    transform: scale(1.03);
+}
+
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width:768px){
+    .card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .card {
+        width: 90%;
+    }
+    #welcome-page h1 {
+        font-size: 42px;
+    }
+    #enter-btn {
+        font-size: 18px;
+        padding: 12px 30px;
+    }
+    #cart-content {
+        width: 90%;
+        right: 5%;
+    }
+    nav button {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+}
+
+#music-player {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: linear-gradient(135deg, #0B3D91, #00AEEF);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 18px;
+    border-radius: 50px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    z-index: 2000;
+    font-family: 'Comfortaa', cursive;
+}
+
+#music-player img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+.music-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.music-info .title {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.music-info .artist {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+#play-pause {
+    background: white;
+    border: none;
+    color: #0B3D91;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#volume-control {
+    width: 80px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE D'ACCUEIL -->
+<div id="welcome-page">
+    <img src="https://i.postimg.cc/FHh4WSPg/j4rm-HAAAABkl-EQVQDAPb-XYR4b-QGYl-AAAAAEl-FTk-Su-Qm-CC.png" alt="Logo Nova">
+    <h1>KARA | NARUTO RP</h1>
+    <p>Découvrez notre boutique pour améliorer votre expérience RP !</p>
+    <button id="enter-btn">Entrer dans la boutique</button>
+</div>
+
+<!-- MODAL -->
+<div id="purchase-modal" class="modal">
+    <div class="modal-content">
+        <h2>⚠️ INSTRUCTIONS</h2>
+        <p>Merci de bien prendre un <strong>SCREEN</strong> de votre paiement.<br>
+        Une fois le paiement effectué, ouvrez un ticket sur notre <strong>Discord</strong> et envoyez le screen pour valider votre achat.<br>
+        <a href="https://discord.gg/HBQ5uwUk4S" target="_blank">Rejoindre le Discord</a></p>
+        <button id="modal-ok" class="modal-button">J'ai compris !</button>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+    <button class="tab-btn active" data-tab="rerolls">Nature Rerolls</button>
+    <button class="tab-btn" data-tab="kg">Kekkei Genkai</button>
+    <button class="tab-btn" data-tab="vip">VIP</button>
+    <button class="tab-btn" data-tab="packs">Packs</button>
+</nav>
+
+<!-- CONTENU DES CATEGORIES -->
+<div class="tab-content active" id="rerolls">
+    <h2>Nature Rerolls</h2>
+    <div class="card-container">
+        <div class="card">
+            <img src="https://i.postimg.cc/85541LD1/Chat-GPT-Image-18-dec-2025-16-14-52.png" alt="2 Rerolls">
+            <h3>2 Rerolls</h3>
+            <p>3 €</p>
+            <button class="add-to-cart" data-name="2 Rerolls" data-price="1">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/mk4QPMWw/Chat-GPT-Image-18-dec-2025-16-18-51.png" alt="7 Rerolls">
+            <h3>8 Rerolls</h3>
+            <p>9€</p>
+            <button class="add-to-cart" data-name="7 Rerolls" data-price="5">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/1z6nDtHg/Chat-GPT-Image-18-dec-2025-16-20-36.png" alt="10 Rerolls">
+            <h3>10 Rerolls</h3>
+            <p>12 €</p>
+            <button class="add-to-cart" data-name="10 Rerolls" data-price="15">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/TPXYMcVp/Chat-GPT-Image-18-dec-2025-16-22-05.png" alt="20 Rerolls">
+            <h3>20 Rerolls</h3>
+            <p>23 €</p>
+            <button class="add-to-cart" data-name="20 Rerolls" data-price="10">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/MGdkP0d2/Chat-GPT-Image-18-dec-2025-16-24-15.png" alt="50 Rerolls">
+            <h3>50 Rerolls</h3>
+            <p>65 €</p>
+            <button class="add-to-cart" data-name="50 Rerolls" data-price="35">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/d1g40D4n/Chat-GPT-Image-18-dec-2025-16-26-23.png" alt="100 Rerolls">
+            <h3>100 Rerolls</h3>
+            <p>85 €</p>
+            <button class="add-to-cart" data-name="100 Rerolls" data-price="85">Ajouter</button>
+        </div>
+    </div>
+</div>
+
+<div class="tab-content" id="kg">
+    <h2>Kekkei Genkai</h2>
+    <div class="card-container">
+        <div class="card">
+            <img src="https://i.postimg.cc/FzybV7WV/Chat-GPT-Image-18-dec-2025-22-18-10.png" alt="2 Rerolls KG">
+            <h3>2 Rerolls KG</h3>
+            <p>4 €</p>
+            <button class="add-to-cart" data-name="2 Rerolls KG" data-price="3">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/7Z67fs4q/f466e39b-1ac6-4acf-8ad3-4b9c667ff653.png" alt="7 Rerolls KG">
+            <h3>7 Rerolls KG</h3>
+            <p>11 €</p>
+            <button class="add-to-cart" data-name="7 Rerolls KG" data-price="10.50">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/cJ3vnP5X/Chat-GPT-Image-18-dec-2025-22-22-20.png" alt="10 Rerolls KG">
+            <h3>10 Rerolls KG</h3>
+            <p>15 €</p>
+            <button class="add-to-cart" data-name="10 Rerolls KG" data-price="15">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/2jGVhQ26/Chat-GPT-Image-18-dec-2025-22-23-17.png" alt="20 Rerolls KG">
+            <h3>20 Rerolls KG</h3>
+            <p>27 €</p>
+            <button class="add-to-cart" data-name="20 Rerolls KG" data-price="30">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/W3j1JzZh/Chat-GPT-Image-18-dec-2025-22-24-05.png" alt="50 Rerolls KG">
+            <h3>50 Rerolls KG</h3>
+            <p>75 €</p>
+            <button class="add-to-cart" data-name="50 Rerolls KG" data-price="75">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/DyWn0LNc/Chat-GPT-Image-18-dec-2025-22-25-24.png" alt="100 Rerolls KG">
+            <h3>100 Rerolls KG</h3>
+            <p>125 €</p>
+            <button class="add-to-cart" data-name="100 Rerolls KG" data-price="150">Ajouter</button>
+        </div>
+    </div>
+</div>
+
+<div class="tab-content" id="vip">
+    <h2>VIP</h2>
+    <div class="card-container">
+        <div class="card">
+            <img src="https://i.postimg.cc/KzT7HSMK/865dab8d-6a16-4e87-a55f-0a23795f2abf.png" alt="1 Mois VIP">
+            <h3>1 Mois VIP</h3>
+            <p>25 €</p>
+            <button class="add-to-cart" data-name="1 Mois VIP" data-price="15">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/YCjWPBc0/Chat-GPT-Image-19-dec-2025-13-17-05.png" alt="3 Mois VIP">
+            <h3>3 Mois VIP</h3>
+            <p>35 €</p>
+            <button class="add-to-cart" data-name="3 Mois VIP" data-price="25">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/xCGJm0HQ/Chat-GPT-Image-19-dec-2025-13-17-32.png" alt="1 An VIP">
+            <h3>1 An VIP</h3>
+            <p>90 €</p>
+            <button class="add-to-cart" data-name="1 An VIP" data-price="55">Ajouter</button>
+        </div>
+    </div>
+</div>
+
+<div class="tab-content" id="packs">
+    <h2>Packs</h2>
+    <div class="card-container">
+        <div class="card">
+            <img src="https://i.postimg.cc/bNNvL74y/Chat-GPT-Image-19-dec-2025-14-09-15.png" alt="Pack Genin">
+            <h3>Pack Genin</h3>
+            <p>38 €</p>
+            <button class="add-to-cart" data-name="Pack Genin" data-price="30">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/PJqkzjJ2/Chat-GPT-Image-19-dec-2025-14-10-41.png" alt="Pack Chunin">
+            <h3>Pack Chunin</h3>
+            <p>80 €</p>
+            <button class="add-to-cart" data-name="Pack Chunin" data-price="65">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/Y0PT6LJ9/Chat-GPT-Image-19-dec-2025-14-11-31.png" alt="Pack Jonin">
+            <h3>Pack Jonin</h3>
+            <p>140 €</p>
+            <button class="add-to-cart" data-name="Pack Jonin" data-price="90">Ajouter</button>
+        </div>
+        <div class="card">
+            <img src="https://i.postimg.cc/Kj30yqsw/Chat-GPT-Image-19-dec-2025-14-12-46-Photoroom.png" alt="Pack Kage">
+            <h3>Pack Kage</h3>
+            <p>180 €</p>
+            <button class="add-to-cart" data-name="Pack Kage" data-price="150">Ajouter</button>
+        </div>
+    </div>
+</div>
+
+<!-- PANIER -->
+<div id="cart">
+    🛒<div class="cart-notification" id="cart-notification">0</div>
+</div>
+<div id="cart-content">
+    <h2>Panier</h2>
+    <ul id="cart-items"></ul>
+    <p class="cart-total">Total: <span id="cart-total">0 €</span></p>
+    <button class="pay-button" id="pay-button">Payer</button>
+</div>
+
+<audio id="background-audio" loop>
+    <source src="nova.mp3" type="audio/mpeg">
+</audio>
+
+
+<div id="music-player">
+    <img src="https://i.postimg.cc/brrMt5tR/43e938df497e5d855e7c1da1f33d6b6f.jpg" alt="Blue Bird">
+    <div class="music-info">
+        <span class="title">Blue Bird</span>
+        <span class="artist">Naruto Shippuden</span>
+    </div>
+    <button id="play-pause">
+        <i class="fas fa-play"></i>
+    </button>
+    <input type="range" id="volume-control" min="0" max="1" step="0.01" value="0.5">
+</div>
+
+<script>
+
+
+// NAVIGATION TABS
+const tabs = document.querySelectorAll('.tab-btn');
+tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+});
+
+// PANIER
+const cart = [];
+const cartButton = document.getElementById('cart');
+const cartContent = document.getElementById('cart-content');
+const cartNotification = document.getElementById('cart-notification');
+const cartItems = document.getElementById('cart-items');
+const cartTotal = document.getElementById('cart-total');
+const payButton = document.getElementById('pay-button');
+const modal = document.getElementById('purchase-modal');
+const modalOk = document.getElementById('modal-ok');
+
+// Ajouter au panier
+document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const price = parseFloat(btn.dataset.price);
+        cart.push({ name, price });
+        updateCart();
+        btn.style.transform = 'scale(0.95)';
+        setTimeout(() => { btn.style.transform = 'scale(1)'; }, 200);
+    });
+});
+
+// Ouvrir/fermer le panier
+cartButton.addEventListener('click', () => {
+    cartContent.style.display = cartContent.style.display === 'block' ? 'none' : 'block';
+});
+
+// Mettre à jour le panier
+function updateCart() {
+    cartNotification.textContent = cart.length;
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+            <span>${item.name}</span>
+            <span>
+                ${item.price.toFixed(2)} €
+                <button class="remove-item" data-index="${index}">
+                    <i class="fas fa-times"></i>
+                </button>
+            </span>
+        `;
+        cartItems.appendChild(li);
+        total += item.price;
+    });
+    cartTotal.textContent = `${total.toFixed(2)} €`;
+
+    // Supprimer un item
+    document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const index = parseInt(btn.dataset.index);
+            cart.splice(index, 1);
+            updateCart();
+        });
+    });
+}
+
+// Bouton Payer
+payButton.addEventListener('click', () => {
+    const total = parseFloat(cartTotal.textContent);
+    if (total > 0) {
+        modal.style.display = 'block';
+        modalOk.onclick = () => {
+            modal.style.display = 'none';
+            window.open(`https://paypal.me/kararkt/${total.toFixed(2)}`, '_blank');
+        };
+    } else {
+        alert("Votre panier est vide.");
+    }
+});
+
+// Fermer la modale en cliquant dehors
+window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+        modal.style.display = 'none';
+    }
+});
+
+const audio = document.getElementById('background-audio');
+const playPauseBtn = document.getElementById('play-pause');
+const volumeControl = document.getElementById('volume-control');
+
+audio.volume = volumeControl.value;
+
+playPauseBtn.addEventListener('click', () => {
+    if (audio.paused) {
+        audio.play();
+        playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+    } else {
+        audio.pause();
+        playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+    }
+});
+
+volumeControl.addEventListener('input', () => {
+    audio.volume = volumeControl.value;
+});
+
+document.getElementById('enter-btn').addEventListener('click', () => {
+    // Cacher la page d'accueil
+    document.getElementById('welcome-page').classList.add('hidden');
+
+    // Lancer la musique
+    audio.play().then(() => {
+        playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+    }).catch(() => {});
+});
+
+
+
+</script>
+</body>
+</html>
+
+
+
+
